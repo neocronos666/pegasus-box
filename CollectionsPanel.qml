@@ -3,6 +3,7 @@ import QtQml 2.15
 import SortFilterProxyModel 0.2
 import QtGraphicalEffects 1.12
 import QtQuick.Layouts 1.15
+import QtQuick.Controls 2.15
 
 FocusScope {
     id: collectionsPanel
@@ -77,6 +78,18 @@ FocusScope {
             Layout.fillWidth: true
             verticalAlignment: Text.AlignVCenter
             height: implicitHeight
+        }
+
+        ComboBox {
+            id: languageSelector
+            property var codes: ["en", "es", "pt", "fr", "de", "it"]
+            model: ["English", "Español", "Português", "Français", "Deutsch", "Italiano"]
+            Layout.preferredWidth: vpx(105)
+            Layout.preferredHeight: vpx(30)
+            Layout.alignment: Qt.AlignVCenter
+            currentIndex: Math.max(0, codes.indexOf(root.uiLanguage))
+            accessibleName: root.uiText("language")
+            onActivated: root.setUiLanguage(codes[index])
         }
     }
 
@@ -177,7 +190,7 @@ FocusScope {
             }
 
             Text {
-                text: "GAME LIBRARY"
+                text: root.uiText("gameLibrary")
                 color: root.currentCollectionIndex === -1 ? "#ffffff" : textColor
                 font.family: condensedFontFamily
                 font.pixelSize: vpx(18)
@@ -387,7 +400,7 @@ FocusScope {
 
                                 Text {
                                     width: parent.width
-                                    text: modelData.games.count + " games"
+                                    text: modelData.games.count + root.uiText("games")
                                     color: isCurrent ? "#939393" : secondaryTextColor
                                     font.family: condensedFontFamily
                                     font.pixelSize: vpx(12)
