@@ -184,7 +184,7 @@ Rectangle {
 
             Text {
                 Layout.fillWidth: true
-                text: "All Notifications"
+                text: root.uiText("allNotifications")
                 font.family: condensedFontFamily
                 font.pixelSize: vpx(22)
                 font.bold: true
@@ -472,7 +472,7 @@ Rectangle {
         Text {
             visible: notificationListModel.count === 0
             anchors.centerIn: parent
-            text: "No notifications available"
+            text: root.uiText("noNotifications")
             font.family: notificationDropdown.fontFamily
             font.pixelSize: vpx(16)
             color: notificationDropdown.secondaryTextColor
