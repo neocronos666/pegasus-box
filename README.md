@@ -14,6 +14,12 @@
 ![screen](https://github.com/ZagonAb/pegasus-box/blob/2499f52614e1dacf8bf574c923d77deab7c6b1d6/.meta/screenshots/screen0.png)
 ![screen](https://github.com/ZagonAb/pegasus-box/blob/2499f52614e1dacf8bf574c923d77deab7c6b1d6/.meta/screenshots/screen1.png)
 
+## Multilingual fork (work in progress)
+
+This fork adds an in-theme language selector with English, Spanish, Portuguese, French, German and Italian. Non-English translations are AI-generated drafts **pending native-speaker review**. Contributions: see [docs/TRANSLATING.md](docs/TRANSLATING.md).
+
+Development is confined to the `feat/i18n` branch; this is not a release. Original theme and credit: [ZagonAb/pegasus-box](https://github.com/ZagonAb/pegasus-box). Upstream licensing terms (CC BY-NC-SA 4.0) continue to apply.
+
 # Music Player - How to Add New Songs
 
 ## Step-by-Step Guide
