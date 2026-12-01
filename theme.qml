@@ -3,10 +3,20 @@ import QtQuick.Layouts 1.15
 import SortFilterProxyModel 0.2
 import QtGraphicalEffects 1.12
 import "utils.js" as Utils
+import "i18n/translations.js" as I18n
 
 FocusScope {
     id: root
     focus: true
+
+    // Theme-only language preference. Filter logic keeps its English identifiers.
+    property string uiLanguage: api.memory.get("pegasusBoxLanguage") || "en"
+    function uiText(key) { return I18n.tr(key, uiLanguage) }
+    function setUiLanguage(code) {
+        if (["en", "es", "pt", "fr", "de", "it"].indexOf(code) < 0) return
+        uiLanguage = code
+        api.memory.set("pegasusBoxLanguage", code)
+    }
 
     property int currentCollectionIndex: 0
     property int currentGameIndex: 0
