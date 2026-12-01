@@ -88,7 +88,6 @@ FocusScope {
             Layout.preferredHeight: vpx(30)
             Layout.alignment: Qt.AlignVCenter
             currentIndex: Math.max(0, codes.indexOf(root.uiLanguage))
-            accessibleName: root.uiText("language")
             onActivated: root.setUiLanguage(codes[index])
         }
     }
