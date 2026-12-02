@@ -45,7 +45,12 @@ var translations = {
     "menu": "Menu",
     "quit": "Quit Pegasus",
     "nativeSettingsHint": "Pegasus Settings: close this panel, then press Esc/Back from the collections screen.",
-    "quitConfirm": "Exit Pegasus now?"
+    "quitConfirm": "Exit Pegasus now?",
+    "yes": "Yes",
+    "no": "No",
+    "players": "Players",
+    "rating": "Rating",
+    "unknown": "Unknown"
   },
   "es": {
     "allGames": "Todos los juegos",
@@ -89,7 +94,12 @@ var translations = {
     "menu": "Menú",
     "quit": "Salir de Pegasus",
     "nativeSettingsHint": "Ajustes de Pegasus: cerrá este panel y presioná Esc/Volver desde las colecciones.",
-    "quitConfirm": "¿Cerrar Pegasus ahora?"
+    "quitConfirm": "¿Cerrar Pegasus ahora?",
+    "yes": "Sí",
+    "no": "No",
+    "players": "Jugadores",
+    "rating": "Valoración",
+    "unknown": "Desconocido"
   },
   "pt": {
     "allGames": "Todos os jogos",
@@ -133,7 +143,12 @@ var translations = {
     "menu": "Menu",
     "quit": "Sair do Pegasus",
     "nativeSettingsHint": "Configurações do Pegasus: feche este painel e pressione Esc/Voltar na tela de coleções.",
-    "quitConfirm": "Sair do Pegasus agora?"
+    "quitConfirm": "Sair do Pegasus agora?",
+    "yes": "Sim",
+    "no": "Não",
+    "players": "Jogadores",
+    "rating": "Avaliação",
+    "unknown": "Desconhecido"
   },
   "fr": {
     "allGames": "Tous les jeux",
@@ -177,7 +192,12 @@ var translations = {
     "menu": "Menu",
     "quit": "Quitter Pegasus",
     "nativeSettingsHint": "Paramètres de Pegasus : fermez ce panneau, puis appuyez sur Échap/Retour dans les collections.",
-    "quitConfirm": "Quitter Pegasus maintenant ?"
+    "quitConfirm": "Quitter Pegasus maintenant ?",
+    "yes": "Oui",
+    "no": "Non",
+    "players": "Joueurs",
+    "rating": "Évaluation",
+    "unknown": "Inconnu"
   },
   "de": {
     "allGames": "Alle Spiele",
@@ -221,7 +241,12 @@ var translations = {
     "menu": "Menü",
     "quit": "Pegasus beenden",
     "nativeSettingsHint": "Pegasus-Einstellungen: Dieses Menü schließen und in der Sammlungsansicht Esc/Zurück drücken.",
-    "quitConfirm": "Pegasus jetzt beenden?"
+    "quitConfirm": "Pegasus jetzt beenden?",
+    "yes": "Ja",
+    "no": "Nein",
+    "players": "Spieler",
+    "rating": "Bewertung",
+    "unknown": "Unbekannt"
   },
   "it": {
     "allGames": "Tutti i giochi",
@@ -265,7 +290,12 @@ var translations = {
     "menu": "Menu",
     "quit": "Esci da Pegasus",
     "nativeSettingsHint": "Impostazioni di Pegasus: chiudi questo pannello e premi Esc/Indietro nella schermata delle raccolte.",
-    "quitConfirm": "Uscire ora da Pegasus?"
+    "quitConfirm": "Uscire ora da Pegasus?",
+    "yes": "Sì",
+    "no": "No",
+    "players": "Giocatori",
+    "rating": "Valutazione",
+    "unknown": "Sconosciuto"
   }
 };
 
