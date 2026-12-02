@@ -2,7 +2,7 @@
 
 **Community-maintained multilingual adaptation of [Pegasus Box](https://github.com/ZagonAb/pegasus-box) for [Pegasus Frontend](https://pegasus-frontend.org/).**
 
-> **Release candidate / versión candidata:** `1.0.0-rc.1` on `feat/i18n`. No GitHub Release, stable tag, or upstream pull request has been published.
+> **Stable source version / versión estable del código:** `1.0.0` on `main`. The GitHub Release and upstream pull request are separate publication steps.
 
 ## Screenshots / Capturas
 
@@ -55,14 +55,14 @@ For Pegasus Frontend installed as a Flatpak:
 ```bash
 THEMES="$HOME/.var/app/org.pegasus_frontend.Pegasus/config/pegasus-frontend/themes"
 mkdir -p "$THEMES"
-git clone --depth 1 --branch feat/i18n \
+git clone --depth 1 --branch main \
   https://github.com/neocronos666/pegasus-box.git \
   "$THEMES/pegasus-box-multilingual"
 ```
 
 In Pegasus, select **Pegasus Box Multilingual** in the theme settings. Keep the original theme installed separately.
 
-To update the development copy, **close Pegasus first**:
+To update your installed copy, **close Pegasus first**:
 
 ```bash
 git -C "$THEMES/pegasus-box-multilingual" pull --ff-only
