@@ -1094,10 +1094,10 @@ Item {
 
                         onLoaded: {
                             item.iconSource = "assets/images/icons/year.svg"
-                            item.label = "YEAR"
+                            item.label = Qt.binding(function() { return root.uiText("year").toUpperCase() })
                             item.value = Qt.binding(function() {
                                 return displayGame && displayGame.releaseYear > 0 ?
-                                displayGame.releaseYear.toString() : "Unknown"
+                                displayGame.releaseYear.toString() : root.uiText("unknown")
                             })
                         }
                     }
@@ -1109,10 +1109,10 @@ Item {
 
                         onLoaded: {
                             item.iconSource = "assets/images/icons/genre.svg"
-                            item.label = "GENRE"
+                            item.label = Qt.binding(function() { return root.uiText("genre").toUpperCase() })
                             item.value = Qt.binding(function() {
                                 return displayGame && displayGame.genre ?
-                                Utils.getFirstGenre(displayGame) : "Unknown"
+                                Utils.getFirstGenre(displayGame) : root.uiText("unknown")
                             })
                         }
                     }
@@ -1127,10 +1127,10 @@ Item {
 
                     onLoaded: {
                         item.iconSource = "assets/images/icons/developer.svg"
-                        item.label = "DEVELOPER"
+                        item.label = Qt.binding(function() { return root.uiText("developer").toUpperCase() })
                         item.value = Qt.binding(function() {
                             return displayGame && displayGame.developer ?
-                            displayGame.developer : "Unknown"
+                            displayGame.developer : root.uiText("unknown")
                         })
                     }
                 }
@@ -1144,10 +1144,10 @@ Item {
 
                     onLoaded: {
                         item.iconSource = "assets/images/icons/publisher.svg"
-                        item.label = "PUBLISHER"
+                        item.label = Qt.binding(function() { return root.uiText("publisher").toUpperCase() })
                         item.value = Qt.binding(function() {
                             return displayGame && displayGame.publisher ?
-                            displayGame.publisher : "Unknown"
+                            displayGame.publisher : root.uiText("unknown")
                         })
                     }
                 }
@@ -1165,7 +1165,7 @@ Item {
 
                         onLoaded: {
                             item.iconSource = "assets/images/icons/players.svg"
-                            item.label = "PLAYERS"
+                            item.label = Qt.binding(function() { return root.uiText("players").toUpperCase() })
                             item.value = Qt.binding(function() {
                                 return displayGame ? displayGame.players + "P" : "1P"
                             })
@@ -1179,7 +1179,7 @@ Item {
 
                         onLoaded: {
                             item.iconSource = "assets/images/icons/rating.svg"
-                            item.label = "RATING"
+                            item.label = Qt.binding(function() { return root.uiText("rating").toUpperCase() })
                             item.value = Qt.binding(function() {
                                 return displayGame ? Math.round(displayGame.rating * 100) + "%" : "0%"
                             })
