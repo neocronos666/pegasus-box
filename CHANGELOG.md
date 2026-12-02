@@ -4,7 +4,7 @@ Changes in this repository refer to the **unofficial multilingual fork** of [Peg
 
 This project uses version labels explained in [docs/VERSIONING.md](docs/VERSIONING.md).
 
-## [1.0.0-rc.1] — Unreleased (candidate for testing)
+## [1.0.0] — 2026-12-02 (stable source; GitHub Release pending)
 
 ### Added
 - Multilingual interface dictionaries with English fallback.
@@ -27,9 +27,9 @@ This project uses version labels explained in [docs/VERSIONING.md](docs/VERSIONI
 ### Known limitations
 - Game title/description languages are controlled by external metadata, not the theme.
 - French, German and Italian contain AI-assisted translations still pending human review.
-- Additional acceptance tests are required before the stable release.
+- Further platform-specific testing and community feedback are welcome.
 
 ### Testing status
 - **Human-tested:** English, Spanish, Portuguese (maintainer confirmation, 2026-12-02).
 - **Pending human review:** French, German, Italian.
-- This is **not** a published stable version.
+- The stable source version is prepared. The GitHub Release is a separate pending step.
