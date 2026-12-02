@@ -1,6 +1,6 @@
 # Changelog
 
-Changes in this repository refer to the **unofficial multilingual fork** of [Pegasus Box](https://github.com/ZagonAb/pegasus-box). The original theme and author remain credited.
+Changes in this repository refer to the **unofficial multilingual fork** of [Pegasus Box](https://github.com/ZagonAb/pegasus-box). The original theme and author remain credited. Multilingual adaptation and maintenance: Sergio Silvestri (neocronos666).
 
 This project uses version labels explained in [docs/VERSIONING.md](docs/VERSIONING.md).
 
