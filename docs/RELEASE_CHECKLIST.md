@@ -22,6 +22,6 @@
 - [ ] Confirm exact `main` SHA and create signed/annotated or lightweight Git tag `v1.0.0` as appropriate.
 - [ ] Publish GitHub Release `v1.0.0` with release notes, install instructions and language review statuses.
 - [ ] Open PR(s) to `ZagonAb/pegasus-box` **after** fork release, using the requested contribution strategy (infrastructure then translations, if upstream prefers).
-- [ ] Clearly acknowledge Gonzalo Abbate as original theme author and neocronos666 for multilingual adaptation.
+- [ ] Clearly acknowledge Gonzalo Abbate as original theme author and Sergio Silvestri (neocronos666) for multilingual development.
 
 **No merge, tag, GitHub Release or upstream PR should occur automatically as part of documentation preparation.**
