@@ -83,103 +83,174 @@ FocusScope {
 
     }
 
-    // Separate compact toolbar: never share the title row with language controls.
-    Row {
+    // Embedded toolbar: no QtQuick.Controls Popup/Dialog. Those could leave
+    // focus/input stuck after dismissal in Pegasus 0.15 Alpha 15.
+    Item {
         id: languageToolbar
         anchors.top: titleRow.bottom
-        anchors.topMargin: vpx(7)
+        anchors.topMargin: vpx(8)
         anchors.left: parent.left
         anchors.leftMargin: vpx(15)
         anchors.right: parent.right
         anchors.rightMargin: vpx(15)
-        height: vpx(29)
-        spacing: vpx(3)
+        height: vpx(30)
+        z: 30
 
-        Repeater {
-            model: [
-                {code: "en", flag: "🇬🇧", name: "English"},
-                {code: "es", flag: "🇪🇸", name: "Español"},
-                {code: "pt", flag: "🇵🇹", name: "Português"},
-                {code: "fr", flag: "🇫🇷", name: "Français"},
-                {code: "de", flag: "🇩🇪", name: "Deutsch"},
-                {code: "it", flag: "🇮🇹", name: "Italiano"}
-            ]
-            delegate: Button {
-                width: vpx(28)
+        property bool languagesVisible: false
+        property bool confirmExit: false
+        property var languages: [
+            {code: "en", name: "English", flag: ""},
+            {code: "es", name: "Español", flag: ""},
+            {code: "pt", name: "Português", flag: ""},
+            {code: "fr", name: "Français", flag: ""},
+            {code: "de", name: "Deutsch", flag: ""},
+            {code: "it", name: "Italiano", flag: ""}
+        ]
+        function languageSymbol(entry) {
+            // Two-letter ISO-style fallback until tested flag icons are available.
+            return entry.flag && entry.flag.length ? entry.flag : entry.code.toUpperCase()
+        }
+
+        Row {
+            anchors.left: parent.left
+            anchors.verticalCenter: parent.verticalCenter
+            spacing: vpx(6)
+
+            Rectangle {
+                id: languageButton
+                width: vpx(67)
                 height: vpx(28)
-                text: modelData.flag
-                font.pixelSize: vpx(18)
-                hoverEnabled: true
-                ToolTip.visible: hovered
-                ToolTip.text: modelData.name
-                onClicked: root.setUiLanguage(modelData.code)
-                background: Rectangle {
-                    radius: vpx(4)
-                    color: root.uiLanguage === modelData.code ? accentColor : "#272727"
-                    border.color: root.uiLanguage === modelData.code ? "#ffffff" : borderColor
-                    border.width: 1
+                radius: vpx(5)
+                color: languageToolbar.languagesVisible ? accentColor : "#292929"
+                border.color: accentColor
+                Text {
+                    anchors.centerIn: parent
+                    text: root.uiLanguage.toUpperCase() + " ▾"
+                    color: textColor
+                    font.family: condensedFontFamily
+                    font.pixelSize: vpx(15)
+                }
+                MouseArea {
+                    anchors.fill: parent
+                    onClicked: {
+                        languageToolbar.confirmExit = false
+                        languageToolbar.languagesVisible = !languageToolbar.languagesVisible
+                    }
+                }
+            }
+
+            Rectangle {
+                id: exitButton
+                width: vpx(29)
+                height: vpx(28)
+                radius: vpx(5)
+                color: "#292929"
+                border.color: borderColor
+                Text {
+                    anchors.centerIn: parent
+                    text: "✕"
+                    color: textColor
+                    font.pixelSize: vpx(17)
+                }
+                MouseArea {
+                    anchors.fill: parent
+                    onClicked: {
+                        languageToolbar.languagesVisible = false
+                        languageToolbar.confirmExit = !languageToolbar.confirmExit
+                    }
                 }
             }
         }
 
-        Button {
-            id: menuButton
-            width: vpx(28)
-            height: vpx(28)
-            text: "☰"
-            font.pixelSize: vpx(20)
-            ToolTip.visible: hovered
-            ToolTip.text: root.uiText("menu")
-            onClicked: themeMenu.open()
-        }
-
-        Button {
-            id: exitButton
-            width: vpx(28)
-            height: vpx(28)
-            text: "✕"
-            font.pixelSize: vpx(18)
-            ToolTip.visible: hovered
-            ToolTip.text: root.uiText("quit")
-            onClicked: exitConfirmation.open()
-        }
-    }
-
-    // Theme-side menu. The native Pegasus Settings menu is controlled by the
-    // frontend; QML themes have no documented API to open it programmatically.
-    Popup {
-        id: themeMenu
-        x: Math.max(0, collectionsPanel.width - width - vpx(8))
-        y: languageToolbar.y + languageToolbar.height
-        width: Math.min(vpx(260), collectionsPanel.width - vpx(12))
-        modal: false
-        focus: true
-        closePolicy: Popup.CloseOnEscape | Popup.CloseOnPressOutside
-        background: Rectangle { color: "#252525"; radius: vpx(6); border.color: accentColor }
-        Column {
-            spacing: vpx(8)
-            Text {
-                width: Math.min(vpx(230), collectionsPanel.width - vpx(24))
-                text: root.uiText("nativeSettingsHint")
-                wrapMode: Text.WordWrap
-                color: textColor
-                font.pixelSize: vpx(13)
-            }
-            Button {
-                text: root.uiText("quit")
-                onClicked: { themeMenu.close(); exitConfirmation.open() }
+        // Non-modal list: uses only regular Items/MouseAreas, so dismissing it
+        // does not grab keyboard focus away from the collection/game panels.
+        Rectangle {
+            id: languageList
+            visible: languageToolbar.languagesVisible
+            anchors.top: parent.bottom
+            anchors.topMargin: vpx(2)
+            anchors.left: parent.left
+            width: vpx(155)
+            height: vpx(6 * 31 + 8)
+            z: 50
+            color: "#222222"
+            radius: vpx(5)
+            border.color: accentColor
+            Column {
+                anchors.fill: parent
+                anchors.margins: vpx(4)
+                spacing: vpx(1)
+                Repeater {
+                    model: languageToolbar.languages
+                    delegate: Rectangle {
+                        width: languageList.width - vpx(8)
+                        height: vpx(30)
+                        color: modelData.code === root.uiLanguage ? "#355a7c" : (choiceMouse.containsMouse ? "#444444" : "transparent")
+                        Text {
+                            anchors.left: parent.left
+                            anchors.leftMargin: vpx(7)
+                            anchors.verticalCenter: parent.verticalCenter
+                            text: languageToolbar.languageSymbol(modelData) + "   " + modelData.name
+                            color: textColor
+                            font.pixelSize: vpx(13)
+                        }
+                        MouseArea {
+                            id: choiceMouse
+                            anchors.fill: parent
+                            hoverEnabled: true
+                            onClicked: {
+                                languageToolbar.languagesVisible = false
+                                root.setUiLanguage(modelData.code)
+                            }
+                        }
+                    }
+                }
             }
         }
+
+        Rectangle {
+            id: quitPanel
+            visible: languageToolbar.confirmExit
+            anchors.top: parent.bottom
+            anchors.topMargin: vpx(2)
+            anchors.left: parent.left
+            width: Math.min(vpx(220), languageToolbar.width)
+            height: vpx(81)
+            z: 50
+            color: "#222222"
+            border.color: accentColor
+            radius: vpx(5)
+            Column {
+                anchors.fill: parent
+                anchors.margins: vpx(7)
+                spacing: vpx(6)
+                Text {
+                    text: root.uiText("quitConfirm")
+                    color: textColor
+                    font.pixelSize: vpx(12)
+                }
+                Row {
+                    spacing: vpx(7)
+                    Rectangle {
+                        width: vpx(66); height: vpx(28)
+                        radius: vpx(4); color: "#444444"
+                        Text { anchors.centerIn: parent; text: root.uiText("yes"); color: textColor }
+                        MouseArea { anchors.fill: parent; onClicked: Qt.quit() }
+                    }
+                    Rectangle {
+                        width: vpx(66); height: vpx(28)
+                        radius: vpx(4); color: "#444444"
+                        Text { anchors.centerIn: parent; text: root.uiText("no"); color: textColor }
+                        MouseArea { anchors.fill: parent; onClicked: languageToolbar.confirmExit = false }
+                    }
+                }
+            }
+        }
     }
 
-    Dialog {
-        id: exitConfirmation
-        title: root.uiText("quit")
-        modal: true
-        standardButtons: Dialog.Yes | Dialog.No
-        onAccepted: Qt.quit()
-        Label { text: root.uiText("quitConfirm") }
-    }
+    // The native Pegasus menu is opened with Esc/Back or a swipe from the
+    // screen's right edge. The documented theme API has no open-menu method.
+    // Do not implement a substitute pop-up here that traps input focus.
 
     CollectionTopSection {
         id: topSection
