@@ -330,7 +330,9 @@ FocusScope {
             }
         }
         else if (api.keys.isCancel(event)) {
-            event.accepted = true
+            // At the collection root, let Pegasus itself handle Esc/Back
+            // so that its native Settings/Quit sidebar can open.
+            event.accepted = focusedPanel !== "collections" || detailsExpanded
 
             if (detailsExpanded) {
                 gameDetailsPanel.isExpanded = false
