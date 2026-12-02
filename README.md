@@ -4,14 +4,25 @@
 
 > **Release candidate / versión candidata:** `1.0.0-rc.1` on `feat/i18n`. No GitHub Release, stable tag, or upstream pull request has been published.
 
-<!-- Screenshots of this multilingual fork will replace the upstream images.
-     Language-specific captures are being prepared for docs/screenshots/.
-     Do not substitute the original-theme screenshots for localization evidence. -->
 ## Screenshots / Capturas
 
-Screenshots of the Spanish and Portuguese interfaces are being incorporated into this fork's documentation.
+Actual screenshots from the multilingual fork / Capturas reales del tema multilenguaje.
 
-_Capturas propias del tema traducido al español y al portugués. Pendiente de incorporar los archivos multimedia al repositorio._
+### Español — Biblioteca y selección de idioma
+
+![Biblioteca de juegos en español](docs/screenshots/pegasus-es-library.jpg)
+
+![Selector de idiomas](docs/screenshots/pegasus-es-language-menu.jpg)
+
+### Español — Filtros y notificaciones
+
+![Filtros de juegos en español](docs/screenshots/pegasus-es-filters.jpg)
+
+![Notificaciones traducidas al español](docs/screenshots/pegasus-es-notifications.jpg)
+
+### Português — Notificações
+
+![Notificações traduzidas para português](docs/screenshots/pegasus-pt-notifications.jpg)
 
 ## Features / Características
 
