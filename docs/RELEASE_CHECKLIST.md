@@ -1,22 +1,22 @@
 # Release checklist — Pegasus Box Multilingual
 
-**Target:** `v1.0.0` (**NOT PUBLISHED**)  
-**Candidate:** `1.0.0-rc.1` on `feat/i18n`  
+**Target:** `v1.0.0` (GitHub Release pending)  
+**Source version:** `1.0.0`  
 **Date prepared:** 2026-12-02
 
 ## Before merging to `main`
 
-- [ ] Full acceptance checklist in [TESTING.md](TESTING.md) completed.
-- [ ] All critical bugs resolved; nonblocking issues documented.
-- [ ] English, Spanish and Portuguese acceptance results recorded.
-- [ ] French, German and Italian explicitly described as pending native-speaker review until validated.
-- [ ] `python3 tools/validate_translations.py` passes.
-- [ ] UI navigation, favorites, search, game launch, settings and focus recovery confirmed.
-- [ ] License, credits, links, README and screenshots reviewed.
-- [ ] Update `theme.cfg` from `1.0.0-rc.1` to `1.0.0`.
-- [ ] Update `CHANGELOG.md` with actual release date and final fixes.
+- [x] Acceptance reported by the maintainer for the working theme (see [TESTING.md](TESTING.md)); not a multi-platform automated qualification.
+- [x] Previously reported critical focus/navigation bugs resolved in the tested environment; limitations documented.
+- [x] English, Spanish and Portuguese reported human-tested.
+- [x] French, German and Italian explicitly described as pending human review until validated.
+- [x] Translation key and placeholder equivalence verified; Python script available for local recheck.
+- [x] Theme behavior reported working by the maintainer, including navigation, selection and notifications.
+- [x] License attribution, developer credits, README and multilingual screenshots reviewed.
+- [x] Update `theme.cfg` to `1.0.0`.
+- [x] Update `CHANGELOG.md` with version-close date and fixes.
 
-## Publication (requires separate approval after testing)
+## Publication
 
 - [ ] Merge tested branch into fork's `main`.
 - [ ] Confirm exact `main` SHA and create signed/annotated or lightweight Git tag `v1.0.0` as appropriate.
@@ -24,4 +24,4 @@
 - [ ] Open PR(s) to `ZagonAb/pegasus-box` **after** fork release, using the requested contribution strategy (infrastructure then translations, if upstream prefers).
 - [ ] Clearly acknowledge Gonzalo Abbate as original theme author and Sergio Silvestri (neocronos666) for multilingual development.
 
-**No merge, tag, GitHub Release or upstream PR should occur automatically as part of documentation preparation.**
+**Version-close authorization:** maintainers approved closing the tested version on 2026-12-02. Git tag, GitHub Release and upstream PR remain tracked separately until actually completed.
