@@ -1,73 +1,90 @@
-<h1>
-  PEGASUS BOX
-  <img
-    src="https://github.com/ZagonAb/pegasusbox/blob/8a8903abc14ca0b32c40309b0220b445f502c722/assets/images/icons/pegasusbox.svg"
-    width="28"
-    style="vertical-align: middle; margin-left: 8px;"
-  />
-</h1>
+# Pegasus Box Multilingual
 
+**Community-maintained multilingual adaptation of [Pegasus Box](https://github.com/ZagonAb/pegasus-box) for [Pegasus Frontend](https://pegasus-frontend.org/).**
 
+> **Release candidate / versión candidata:** `1.0.0-rc.1` on `feat/i18n`. No GitHub Release, stable tag, or upstream pull request has been published.
 
-- A theme for pegasus-frontend
+![Pegasus Box](.meta/screenshots/screen0.png)
+![Pegasus Box — second view](.meta/screenshots/screen1.png)
 
-![screen](https://github.com/ZagonAb/pegasus-box/blob/2499f52614e1dacf8bf574c923d77deab7c6b1d6/.meta/screenshots/screen0.png)
-![screen](https://github.com/ZagonAb/pegasus-box/blob/2499f52614e1dacf8bf574c923d77deab7c6b1d6/.meta/screenshots/screen1.png)
+## Features / Características
 
-## Multilingual fork (work in progress)
+- Language picker with saved preference (Pegasus `api.memory`).
+- Translated library, filters, search, game details, statistics, music controls and notifications.
+- Six included languages; fallback to English for missing UI strings.
+- Non-modal language and exit controls to avoid popup focus deadlocks.
+- No changes to games, assets, ROMs, or launch commands.
+- Use **Esc/Back** from the collections screen to open the **native Pegasus settings menu**.
 
-This fork adds an in-theme language selector with English, Spanish, Portuguese, French, German and Italian. Non-English translations are AI-generated drafts **pending native-speaker review**. Contributions: see [docs/TRANSLATING.md](docs/TRANSLATING.md).
+## Language status / Estado de idiomas
 
-Development is confined to the `feat/i18n` branch; this is not a release. Original theme and credit: [ZagonAb/pegasus-box](https://github.com/ZagonAb/pegasus-box). Upstream licensing terms (CC BY-NC-SA 4.0) continue to apply.
+| Language | Code | Status |
+| --- | --- | --- |
+| English | `en` | Human-tested |
+| Español | `es` | Probado por personas |
+| Português | `pt` | Human-tested |
+| Français | `fr` | AI-assisted draft; awaiting human review |
+| Deutsch | `de` | AI-assisted draft; awaiting human review |
+| Italiano | `it` | AI-assisted draft; awaiting human review |
 
-# Music Player - How to Add New Songs
+Human-tested means the language was used by people in the application. This does **not** mean a full native-speaker linguistic audit has been completed. Initial translations were AI-assisted.
 
-## Step-by-Step Guide
-1. **Copy your MP3 file** to the music folder: `assets/music`
-2. **Edit the MusicPlayer.qml file**
-3. **Locate the tracks list**: `function loadMusicList()`
-4. **Add your new track**: `"assets/music/your music.mp3"`
-5. **Restart pegasus frontend:**
+**Nota:** las descripciones y los títulos de cada juego provienen de sus metadatos, por lo que el tema no los traduce automáticamente.
 
-## Installation
+## Installation / Instalación de la versión de pruebas
 
-[Download](https://github.com/ZagonAb/pegasusbox/archive/refs/heads/main.zip) and extract the theme to your [theme directory](http://pegasus-frontend.org/docs/user-guide/installing-themes). You can then select it from the Pegasus settings menu.
+For Pegasus Frontend installed as a Flatpak:
 
-## 🎨 Icons
+```bash
+THEMES="$HOME/.var/app/org.pegasus_frontend.Pegasus/config/pegasus-frontend/themes"
+mkdir -p "$THEMES"
+git clone --depth 1 --branch feat/i18n \
+  https://github.com/neocronos666/pegasus-box.git \
+  "$THEMES/pegasus-box-multilingual"
+```
 
-- **Icons and UI Assets:**  
-  Certain icons and interface elements are sourced from the  
-  [RetroArch Assets repository](https://github.com/libretro/retroarch-assets) by the **Libretro Team**,  
-  licensed under the [CC-BY-4.0 license](https://creativecommons.org/licenses/by/4.0/).  
-  These assets may be used, modified, and redistributed with proper attribution.
+In Pegasus, select **Pegasus Box Multilingual** in the theme settings. Keep the original theme installed separately.
 
-- **Additional Icons:**  
-  Some icons used in this project are provided by  
-  [Iconify](https://icon-sets.iconify.design/).
+To update the development copy, **close Pegasus first**:
 
-  **License:**  
-  Iconify is an open source project.  
-  Almost all parts of the project use the MIT license. Some older packages use Apache 2.0 and/or GPL 2.0 licenses.
+```bash
+git -C "$THEMES/pegasus-box-multilingual" pull --ff-only
+```
 
-  This license does not apply to icons.  
-  Icon sets use various open source licenses — see each icon set for details.
+## Documentation / Documentación
 
-## Theme License
+- [Changelog](CHANGELOG.md)
+- [Versioning policy / Versionado](docs/VERSIONING.md)
+- [Test plan / Pruebas humanas](docs/TESTING.md)
+- [Release checklist / Publicación](docs/RELEASE_CHECKLIST.md)
+- [Contribute translations / Traducir](docs/TRANSLATING.md)
 
-<a rel="license" href="http://creativecommons.org/licenses/by-nc-sa/4.0/">
-  <img alt="Licencia Creative Commons" style="border-width:0"
-  src="https://i.creativecommons.org/l/by-nc-sa/4.0/88x31.png" />
-</a><br />
-<a rel="license" href="http://creativecommons.org/licenses/by-nc-sa/4.0/"></a>
+To validate the dictionary:
 
-### 💖 DONATE
+```bash
+python3 tools/validate_translations.py
+```
 
-I'm a programming enthusiast and passionate about free software, with a special love for classic games and the retro community.  
-All my themes and projects are open-source and available for anyone to use.
+## Credits / Créditos
 
-If you'd like to show your support or help me continue creating and improving these projects, you can make a voluntary donation.  
-Every contribution, no matter how small, allows me to continue improving and maintaining these projects. 👾
+**Original theme and design:** **Gonzalo Abbate (ZagonAb)** — [ZagonAb/pegasus-box](https://github.com/ZagonAb/pegasus-box).  
+**Multilingual adaptation and maintenance:** **neocronos666** — [neocronos666/pegasus-box](https://github.com/neocronos666/pegasus-box).  
+**Translations:** Initial AI-assisted translations, with human testing as described above; future contributors are credited through GitHub commits and PRs.
 
-[![Support on PayPal](https://img.shields.io/badge/PayPal-0070ba?style=for-the-badge)](https://paypal.me/ZagonAb)
-[![Donate using Liberapay](https://liberapay.com/assets/widgets/donate.svg)](https://liberapay.com/Gonzalo/donate)
-[![Ko-fi](https://img.shields.io/badge/Ko--fi-29abe0?style=for-the-badge&logo=ko-fi)](https://ko-fi.com/zagonab)
+This is an **unofficial community derivative**, not an official Pegasus Box release.
+
+The upstream README identifies the theme license as **CC BY-NC-SA 4.0**; the derivative retains attribution and share-alike/noncommercial terms. [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Third-party asset licensing can differ.
+
+### Original third-party asset credits
+
+Upstream credits include [RetroArch Assets](https://github.com/libretro/retroarch-assets) (icon resources under CC-BY-4.0) and [Iconify](https://icon-sets.iconify.design/) (individual icon licenses may vary). All original artwork attribution and rights remain with their respective owners.
+
+### Supporting the original author / Apoyar al autor original
+
+[PayPal](https://paypal.me/ZagonAb) · [Liberapay](https://liberapay.com/Gonzalo) · [Ko-fi](https://ko-fi.com/zagonab)
+
+---
+
+## Resumen en español
+
+**Pegasus Box Multilingual** agrega seis idiomas a Pegasus Box, un tema creado originalmente por Gonzalo Abbate. Inglés, español y portugués ya fueron probados por personas; francés, alemán e italiano todavía requieren revisión humana. La publicación estable y la propuesta de integración al original se harán **después de completar las pruebas finales**.
