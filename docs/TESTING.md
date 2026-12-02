@@ -1,7 +1,7 @@
 # Human acceptance test / Pruebas de aceptación
 
 **Candidate:** `1.0.0-rc.1` on `feat/i18n` (unreleased).  
-**Known environment:** VITOSTATION VM 300, Bazzite 44, Pegasus Frontend Flatpak 0.15 Alpha 15, RetroArch Flatpak.  
+**Validation environment:** Linux desktop running Pegasus Frontend 0.15 Alpha 15 (Flatpak) with an emulator backend. Tests should also be repeated on other Pegasus-supported configurations where possible.  
 **Status:** English, Spanish, and Portuguese have been **human-tested** per project maintainer report; the complete release checklist below has **not** yet been signed off.
 
 ## Acceptance checks
@@ -39,7 +39,7 @@ Screenshots / log:
 Reproduction steps:
 ```
 
-**Log from VITOSTATION (not the SSH client workstation):**
+**Example log command for Pegasus Frontend Flatpak on Linux** (run it on the machine where Pegasus is installed):
 
 ```bash
 LOG="$HOME/.var/app/org.pegasus_frontend.Pegasus/config/pegasus-frontend/lastrun.log"
@@ -54,4 +54,4 @@ grep -Ei 'error|warning|qml|binding|loop|focus' "$LOG" | tail -80
 - Basic information labels and dynamic notifications were originally in English.
 - Some game-system icon assets may be missing independently of localization.
 
-These items were reported fixed in VITOSTATION manual testing, but the final release acceptance run remains pending.
+These items were reported fixed during manual application testing, but the final release acceptance run remains pending.
