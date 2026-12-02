@@ -4,8 +4,14 @@
 
 > **Release candidate / versión candidata:** `1.0.0-rc.1` on `feat/i18n`. No GitHub Release, stable tag, or upstream pull request has been published.
 
-![Pegasus Box](.meta/screenshots/screen0.png)
-![Pegasus Box — second view](.meta/screenshots/screen1.png)
+<!-- Screenshots of this multilingual fork will replace the upstream images.
+     Language-specific captures are being prepared for docs/screenshots/.
+     Do not substitute the original-theme screenshots for localization evidence. -->
+## Screenshots / Capturas
+
+Screenshots of the Spanish and Portuguese interfaces are being incorporated into this fork's documentation.
+
+_Capturas propias del tema traducido al español y al portugués. Pendiente de incorporar los archivos multimedia al repositorio._
 
 ## Features / Características
 
@@ -68,7 +74,7 @@ python3 tools/validate_translations.py
 ## Credits / Créditos
 
 **Original theme and design:** **Gonzalo Abbate (ZagonAb)** — [ZagonAb/pegasus-box](https://github.com/ZagonAb/pegasus-box).  
-**Multilingual adaptation and maintenance:** **neocronos666** — [neocronos666/pegasus-box](https://github.com/neocronos666/pegasus-box).  
+**Multilingual adaptation and development:** **Sergio Silvestri (neocronos666)** — [neocronos666/pegasus-box](https://github.com/neocronos666/pegasus-box).  
 **Translations:** Initial AI-assisted translations, with human testing as described above; future contributors are credited through GitHub commits and PRs.
 
 This is an **unofficial community derivative**, not an official Pegasus Box release.
