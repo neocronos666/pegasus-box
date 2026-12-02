@@ -1,8 +1,8 @@
 # Human acceptance test / Pruebas de aceptación
 
-**Candidate:** `1.0.0-rc.1` on `feat/i18n` (unreleased).  
+**Source version:** `1.0.0` (stable source; GitHub Release handled separately).  
 **Validation environment:** Linux desktop running Pegasus Frontend 0.15 Alpha 15 (Flatpak) with an emulator backend. Tests should also be repeated on other Pegasus-supported configurations where possible.  
-**Status:** English, Spanish, and Portuguese have been **human-tested** per project maintainer report; the complete release checklist below has **not** yet been signed off.
+**Status:** English, Spanish, and Portuguese have been **human-tested**, and the maintainer reported the final version working correctly. The checklist below remains a reproducible regression suite; it is not a claim of independent automated certification.
 
 ## Acceptance checks
 
@@ -23,7 +23,7 @@ For **French (`fr`), German (`de`) and Italian (`it`)**:
 - [ ] At least one human reviews the naturalness of each language; note reviewer or issue.
 - [ ] Fix errors found and repeat a smoke test of selector, filters, detail cards and notifications.
 
-**Release criterion:** all blockers resolved and remaining translation review status accurately disclosed. Do not claim human verification for a language lacking it.
+**Release criterion:** reported blockers resolved and remaining translation review status disclosed. French, German and Italian may be distributed as clearly labelled AI-assisted drafts; do not claim they were human-verified.
 
 ## Tester report template
 
@@ -54,4 +54,4 @@ grep -Ei 'error|warning|qml|binding|loop|focus' "$LOG" | tail -80
 - Basic information labels and dynamic notifications were originally in English.
 - Some game-system icon assets may be missing independently of localization.
 
-These items were reported fixed during manual application testing, but the final release acceptance run remains pending.
+These issues were reported fixed during manual application testing. The full regression checklist remains available for subsequent platforms and releases.
