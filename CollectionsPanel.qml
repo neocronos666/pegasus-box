@@ -80,27 +80,116 @@ FocusScope {
             height: implicitHeight
         }
 
-        ComboBox {
-            id: languageSelector
-            property var codes: ["en", "es", "pt", "fr", "de", "it"]
-            model: ["English", "Español", "Português", "Français", "Deutsch", "Italiano"]
-            Layout.preferredWidth: vpx(105)
-            Layout.preferredHeight: vpx(30)
-            Layout.alignment: Qt.AlignVCenter
-            currentIndex: Math.max(0, codes.indexOf(root.uiLanguage))
-            onActivated: root.setUiLanguage(codes[index])
+
+    }
+
+    // Separate compact toolbar: never share the title row with language controls.
+    Row {
+        id: languageToolbar
+        anchors.top: titleRow.bottom
+        anchors.topMargin: vpx(7)
+        anchors.left: parent.left
+        anchors.leftMargin: vpx(15)
+        anchors.right: parent.right
+        anchors.rightMargin: vpx(15)
+        height: vpx(29)
+        spacing: vpx(3)
+
+        Repeater {
+            model: [
+                {code: "en", flag: "🇬🇧", name: "English"},
+                {code: "es", flag: "🇪🇸", name: "Español"},
+                {code: "pt", flag: "🇵🇹", name: "Português"},
+                {code: "fr", flag: "🇫🇷", name: "Français"},
+                {code: "de", flag: "🇩🇪", name: "Deutsch"},
+                {code: "it", flag: "🇮🇹", name: "Italiano"}
+            ]
+            delegate: Button {
+                width: vpx(28)
+                height: vpx(28)
+                text: modelData.flag
+                font.pixelSize: vpx(18)
+                hoverEnabled: true
+                ToolTip.visible: hovered
+                ToolTip.text: modelData.name
+                onClicked: root.setUiLanguage(modelData.code)
+                background: Rectangle {
+                    radius: vpx(4)
+                    color: root.uiLanguage === modelData.code ? accentColor : "#272727"
+                    border.color: root.uiLanguage === modelData.code ? "#ffffff" : borderColor
+                    border.width: 1
+                }
+            }
         }
+
+        Button {
+            id: menuButton
+            width: vpx(28)
+            height: vpx(28)
+            text: "☰"
+            font.pixelSize: vpx(20)
+            ToolTip.visible: hovered
+            ToolTip.text: root.uiText("menu")
+            onClicked: themeMenu.open()
+        }
+
+        Button {
+            id: exitButton
+            width: vpx(28)
+            height: vpx(28)
+            text: "✕"
+            font.pixelSize: vpx(18)
+            ToolTip.visible: hovered
+            ToolTip.text: root.uiText("quit")
+            onClicked: exitConfirmation.open()
+        }
+    }
+
+    // Theme-side menu. The native Pegasus Settings menu is controlled by the
+    // frontend; QML themes have no documented API to open it programmatically.
+    Popup {
+        id: themeMenu
+        x: Math.max(0, collectionsPanel.width - width - vpx(8))
+        y: languageToolbar.y + languageToolbar.height
+        width: Math.min(vpx(260), collectionsPanel.width - vpx(12))
+        modal: false
+        focus: true
+        closePolicy: Popup.CloseOnEscape | Popup.CloseOnPressOutside
+        background: Rectangle { color: "#252525"; radius: vpx(6); border.color: accentColor }
+        Column {
+            spacing: vpx(8)
+            Text {
+                width: Math.min(vpx(230), collectionsPanel.width - vpx(24))
+                text: root.uiText("nativeSettingsHint")
+                wrapMode: Text.WordWrap
+                color: textColor
+                font.pixelSize: vpx(13)
+            }
+            Button {
+                text: root.uiText("quit")
+                onClicked: { themeMenu.close(); exitConfirmation.open() }
+            }
+        }
+    }
+
+    Dialog {
+        id: exitConfirmation
+        title: root.uiText("quit")
+        modal: true
+        standardButtons: Dialog.Yes | Dialog.No
+        onAccepted: Qt.quit()
+        Label { text: root.uiText("quitConfirm") }
     }
 
     CollectionTopSection {
         id: topSection
         objectName: "topSection"
         anchors {
-            top: titleRow.bottom
+            top: languageToolbar.bottom
             left: parent.left
             right: parent.right
             margins: vpx(15)
-            topMargin: vpx(15)
+            topMargin: vpx(7)
         }
         height: vpx(120)
         z: 2
